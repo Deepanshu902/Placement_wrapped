@@ -14,7 +14,7 @@ import {
 } from "../lib/questions";
 import Landing from "../components/Landing";
 import Quiz from "../components/Quiz";
-import { Burst } from "../components/Art";
+import { WrappedMark } from "../components/Art";
 const Story = dynamic(() => import("../components/Story")),
   CardStudio = dynamic(() => import("../components/CardStudio"));
 const key = "placement-wrapped-2026.v1";
@@ -101,7 +101,7 @@ export default function Page() {
               aria-label="Placement Wrapped home"
               onClick={() => go("home")}
             >
-              <Burst />
+              <WrappedMark />
               <span>
                 Placement
                 <br />

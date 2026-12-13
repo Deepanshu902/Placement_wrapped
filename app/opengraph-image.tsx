@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { WrappedMark } from "../components/Art";
 export const size = { width: 1200, height: 630 },
   alt = "Placement Wrapped 2026 · Your placement season, recapped";
 export default function Image() {
@@ -15,7 +16,9 @@ export default function Image() {
         padding: 64,
       }}
     >
-      <div style={{ fontSize: 28 }}>✳ PLACEMENT WRAPPED / YEARBOOK SERIES</div>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 28 }}>
+        <WrappedMark /> PLACEMENT WRAPPED / YEARBOOK SERIES
+      </div>
       <div
         style={{
           fontSize: 100,

@@ -47,6 +47,7 @@ test("mobile draft, navigation, story, card privacy and PNG export", async ({
   await page.getByLabel("Offers received").fill("0");
   await next();
   await page.getByText("Still searching", { exact: true }).click();
+  await page.getByLabel("DSA problems solved").fill("240");
   await next();
   await page.getByText("Superset", { exact: true }).click();
   await page.getByText("Timed OAs", { exact: true }).click();
@@ -61,7 +62,11 @@ test("mobile draft, navigation, story, card privacy and PNG export", async ({
   for (let i = 0; i < 6; i++)
     await page.getByRole("button", { name: "Next chapter" }).click();
   await page.getByRole("button", { name: "See Wrapped Card" }).click();
-  await expect(page.locator(".poster h2")).toHaveText("The OA Warrior");
+  await expect(page.locator(".poster h2")).toHaveText("The DSA Monk");
+  await expect(page.locator(".posterstats > div").first()).toHaveText("240DSA problems solved");
+  await page.getByRole("checkbox", { name: "DSA problems solved" }).uncheck();
+  await expect(page.locator(".poster")).not.toContainText("240");
+  await page.getByRole("checkbox", { name: "DSA problems solved" }).check();
   await page.getByRole("checkbox", { name: "Name", exact: true }).uncheck();
   await page
     .getByRole("checkbox", { name: "Applications", exact: true })

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Download, Share2, Link as LinkIcon } from "lucide-react";
 import type { Answers } from "../lib/questions";
-import Poster, { statFields, visible, type Visibility } from "./Poster";
+import Poster, { type Visibility } from "./Poster";
+import { cardStats, statLabels } from "../lib/personality";
 export default function CardStudio({
   answers,
   restart,
@@ -12,7 +13,7 @@ export default function CardStudio({
   preview: boolean;
 }) {
   const [format, formatTo] = useState<"portrait" | "square">("portrait"),
-    [show, setShow] = useState(visible),
+    [show, setShow] = useState<Visibility>({}),
     [notice, msg] = useState(""),
     [file, setFile] = useState<File | null>(null),
     [attempt, retry] = useState(0);
@@ -122,17 +123,17 @@ export default function CardStudio({
           <div className="checks">
             {[
               ...(answers.name ? [["name", "Name"]] : []),
-              ...statFields,
+              ...cardStats(answers).map((key) => [key, statLabels[key]]),
               ["line", "One-liner"],
             ].map(([k, label]) => (
               <label key={k}>
                 <input
                   type="checkbox"
-                  checked={show[k as keyof Visibility]}
+                  checked={show[k as keyof Visibility] !== false}
                   onChange={() => {
                     setFile(null);
                     msg("");
-                    setShow({ ...show, [k]: !show[k as keyof Visibility] });
+                    setShow({ ...show, [k]: show[k as keyof Visibility] === false });
                   }}
                 />
                 {label}

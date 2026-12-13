@@ -1,29 +1,11 @@
 import type { CSSProperties } from "react";
-import { classify } from "../lib/personality";
+import { cardStats, classify, statLabels, type StatKey } from "../lib/personality";
 import type { Answers } from "../lib/questions";
-import { Burst, Runner } from "./Art";
-export const statFields = [
-  ["applications", "Applications"],
-  ["oa", "OAs taken"],
-  ["interviews", "Interviews"],
-] as const;
-export type Visibility = {
-  name: boolean;
-  line: boolean;
-  applications: boolean;
-  oa: boolean;
-  interviews: boolean;
-};
-export const visible: Visibility = {
-  name: true,
-  line: true,
-  applications: true,
-  oa: true,
-  interviews: true,
-};
+import { WrappedMark, Runner } from "./Art";
+export type Visibility = Partial<Record<StatKey | "name" | "line", boolean>>;
 export default function Poster({
   answers,
-  show = visible,
+  show = {},
   format = "cover",
   preview = false,
 }: {
@@ -40,7 +22,7 @@ export default function Poster({
     >
       <div className="posterhead">
         <span>
-          <Burst size={16} /> PLACEMENT WRAPPED
+          <WrappedMark size={16} /> PLACEMENT WRAPPED
         </span>
         <b>2026</b>
       </div>
@@ -48,7 +30,7 @@ export default function Poster({
         <small>
           {preview
             ? "PERSONALITY REVEAL"
-            : show.name && answers.name
+            : show.name !== false && answers.name
               ? `${answers.name.toUpperCase()}’S FIELD NOTES`
               : "YOUR FIELD NOTES"}
         </small>
@@ -59,20 +41,20 @@ export default function Poster({
         <span className="glyph">{p.icon}</span>
       </div>
       <div className="posterstats">
-        {statFields
-          .filter(([k]) => show[k])
-          .map(([k, label]) => (
+        {cardStats(answers)
+          .filter((k) => show[k] !== false)
+          .map((k) => (
             <div key={k}>
               <strong
-                style={+answers[k] >= 10000 ? { fontSize: 18 } : undefined}
+                style={k === "platform" || k === "status" ? { fontSize: 14, letterSpacing: 0 } : +answers[k] >= 10000 ? { fontSize: 18 } : undefined}
               >
-                {Number(answers[k]).toLocaleString("en-IN")}
+                {k === "platform" || k === "status" ? answers[k] : Number(answers[k]).toLocaleString("en-IN")}
               </strong>
-              <small>{label}</small>
+              <small>{statLabels[k]}</small>
             </div>
           ))}
       </div>
-      {show.line && <p className="posterline">“{p.line}”</p>}
+      {show.line !== false && <p className="posterline">“{p.line}”</p>}
       <div className="posterfoot">
         <span>
           {preview ? "FIELD NOTES / SAMPLE 001" : "CREATE YOUR OWN WRAPPED"}

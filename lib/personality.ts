@@ -1,5 +1,18 @@
 import type { Answers } from "./questions";
+export const statLabels = {
+  applications: "Applications",
+  oa: "OAs taken",
+  interviews: "Interviews",
+  offers: "Offers",
+  ghosted: "Times ghosted",
+  rejections: "Rejections",
+  dsa: "DSA problems solved",
+  platform: "Top platform",
+  status: "Placement status",
+} as const;
+export type StatKey = keyof typeof statLabels;
 type Rule = {
+  featured?: StatKey;
   name: string;
   color: string;
   icon: string;
@@ -10,6 +23,7 @@ type Rule = {
 export const rules: Rule[] = [
   {
     name: "The Offer Collector",
+    featured: "offers",
     color: "#c6ec88",
     icon: "✷",
     line: "Your inbox finally learned the word congratulations.",
@@ -18,6 +32,7 @@ export const rules: Rule[] = [
   },
   {
     name: "The Mass Recruiter Survivor",
+    featured: "status",
     color: "#ffc57e",
     icon: "▦",
     line: "One auditorium. A sea of formals. Your name on the list.",
@@ -26,6 +41,7 @@ export const rules: Rule[] = [
   },
   {
     name: "The DSA Monk",
+    featured: "dsa",
     color: "#90dbb1",
     icon: "∞",
     line: "Your longest streak had nothing to do with Snapchat.",
@@ -34,6 +50,7 @@ export const rules: Rule[] = [
   },
   {
     name: "The OA Warrior",
+    featured: "oa",
     color: "#b9a2e8",
     icon: "⌘",
     line: "You didn’t choose the OA life. The OA life chose you.",
@@ -42,6 +59,7 @@ export const rules: Rule[] = [
   },
   {
     name: "The Interview Veteran",
+    featured: "interviews",
     color: "#f4a78b",
     icon: "◎",
     line: "“Tell me about yourself” now has a director’s cut.",
@@ -50,6 +68,7 @@ export const rules: Rule[] = [
   },
   {
     name: "The Professional Ghostee",
+    featured: "ghosted",
     color: "#c6b8f6",
     icon: "◌",
     line: "HR said they’d get back to you. It’s December.",
@@ -58,6 +77,7 @@ export const rules: Rule[] = [
   },
   {
     name: "The Silent Achiever",
+    featured: "offers",
     color: "#eedb88",
     icon: "✧",
     line: "Quiet grind. Very real offer letter.",
@@ -66,6 +86,7 @@ export const rules: Rule[] = [
   },
   {
     name: "The Referral Hunter",
+    featured: "platform",
     color: "#9ac9f4",
     icon: "↗",
     line: "Your connection request came with a neatly attached résumé.",
@@ -74,6 +95,7 @@ export const rules: Rule[] = [
   },
   {
     name: "The Eternal Applicant",
+    featured: "applications",
     color: "#fab4ca",
     icon: "↻",
     line: "Your résumé knows every upload form by heart.",
@@ -82,6 +104,7 @@ export const rules: Rule[] = [
   },
   {
     name: "The Comeback Engineer",
+    featured: "rejections",
     color: "#f8b392",
     icon: "↺",
     line: "Somewhere between “unfortunately” and “apply again.”",
@@ -90,6 +113,7 @@ export const rules: Rule[] = [
   },
   {
     name: "The Campus Insider",
+    featured: "platform",
     color: "#9bd9cb",
     icon: "⌂",
     line: "Placement cell notifications had their own ringtone.",
@@ -106,6 +130,13 @@ export const rules: Rule[] = [
   },
 ];
 export const classify = (a: Answers) => rules.find((r) => r.match(a))!;
+export function cardStats(a: Answers): StatKey[] {
+  const { featured } = classify(a);
+  const defaults: StatKey[] = ["applications", "oa", "interviews"];
+  if (!featured) return defaults;
+  const first = featured === "offers" && !Number(a.offers) ? "status" : featured;
+  return [first, ...defaults.filter((key) => key !== first)].slice(0, 3);
+}
 export function describe(a: Answers) {
   const descriptions: Record<string, string> = {
     "The Offer Collector": `${a.offers} offers means you have a choice to make.`,

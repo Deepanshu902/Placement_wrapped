@@ -1,22 +1,16 @@
-export function Burst({ size = 38 }: { size?: number }) {
+export function WrappedMark({ size = 38 }: { size?: number }) {
   return (
     <svg
       aria-hidden="true"
       width={size}
       height={size}
-      viewBox="0 0 100 100"
+      viewBox="0 0 48 48"
       fill="currentColor"
     >
-      {Array.from({ length: 12 }, (_, i) => (
-        <rect
-          key={i}
-          x="44"
-          y="2"
-          width="12"
-          height="53"
-          transform={`rotate(${i * 30} 50 50)`}
-        />
-      ))}
+      <path d="m1 10 9-3 8 25-6 9z" />
+      <path d="m12 41 9-30 8-3-10 32z" opacity=".72" />
+      <path d="m21 11 8-3 8 25-6 8z" />
+      <path d="M31 41 40 9l8-3-10 33z" opacity=".72" />
     </svg>
   );
 }

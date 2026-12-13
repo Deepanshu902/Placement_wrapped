@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { story } from "../lib/story";
 import { classify } from "../lib/personality";
 import type { Answers } from "../lib/questions";
-import { Burst } from "./Art";
+import { WrappedMark } from "./Art";
 function Counter({ value }: { value: number }) {
   const el = useRef<HTMLSpanElement>(null),
     reduced = useReducedMotion();
@@ -80,7 +80,7 @@ export default function Story({
         animate={{ opacity: 1, y: 0 }}
         aria-live="polite"
       >
-        <Burst size={60} />
+        <WrappedMark size={60} />
         <small>{s.label}</small>
         <h1>
           {s.number !== undefined && (
