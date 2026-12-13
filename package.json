@@ -1,0 +1,33 @@
+{
+  "name": "placement-wrapped",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "motion": "latest",
+    "lucide-react": "latest",
+    "html-to-image": "latest",
+    "@fontsource-variable/space-grotesk": "latest",
+    "@fontsource/kalam": "latest"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "latest",
+    "tailwindcss": "^4",
+    "@tailwindcss/postcss": "^4",
+    "@playwright/test": "latest"
+  }
+}
